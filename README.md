@@ -20,6 +20,9 @@
 
 [Features](#features) · [Download](#download) · [Requirements](#requirements) · [Build and run](#build-and-run) · [Installer](#build-the-windows-installer) · [Usage](#how-to-record-your-screen) · [FAQ](#faq) · [Project structure](#project-structure) · [Contributing](#contributing) · [License](#license)
 
+
+![Alt text](https://github.com/SnipRecorder/SnipRecorder/blob/main/preview.png?raw=true)
+
 ## Features
 
 - **Region screen recording** to MP4 (H.264) at 30 or 60 fps
