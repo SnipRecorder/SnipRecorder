@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="logo.png" width="128" alt="Snip Recorder logo">
+  <img src="https://github.com/SnipRecorder/SnipRecorder/blob/main/Snip%20Recorder/Snip%20Recorder/logo.png?raw=true" width="128" alt="Snip Recorder logo">
 </p>
 
 <h1 align="center">Snip Recorder</h1>
