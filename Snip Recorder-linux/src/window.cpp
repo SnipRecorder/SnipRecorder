@@ -56,6 +56,7 @@ MainWindow::MainWindow(GtkApplication* app) {
     palette().apply(settings().theme);
 
     window_ = gtk_application_window_new(app);
+    gtk_widget_add_css_class(window_, "snip-main");
     gtk_window_set_title(GTK_WINDOW(window_), "Snip Recorder");
     gtk_window_set_decorated(GTK_WINDOW(window_), FALSE);
     gtk_window_set_default_size(GTK_WINDOW(window_), 460, 680);
@@ -63,6 +64,7 @@ MainWindow::MainWindow(GtkApplication* app) {
 
     root_ = make_col(0);
     gtk_widget_add_css_class(root_, "app-root");
+    gtk_widget_set_overflow(root_, GTK_OVERFLOW_HIDDEN);
     gtk_window_set_child(GTK_WINDOW(window_), root_);
 
     build_titlebar();

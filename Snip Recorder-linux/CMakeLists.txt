@@ -9,6 +9,7 @@ find_package(PkgConfig REQUIRED)
 pkg_check_modules(GTK4 REQUIRED IMPORTED_TARGET gtk4)
 pkg_check_modules(GST REQUIRED IMPORTED_TARGET gstreamer-1.0)
 pkg_check_modules(GIO REQUIRED IMPORTED_TARGET gio-2.0 gio-unix-2.0)
+pkg_check_modules(X11_DEPS IMPORTED_TARGET gtk4-x11 x11)
 
 add_executable(snip-recorder
     src/main.cpp
@@ -36,6 +37,11 @@ target_link_libraries(snip-recorder PRIVATE
     PkgConfig::GIO
     pthread
 )
+
+if(X11_DEPS_FOUND)
+    target_compile_definitions(snip-recorder PRIVATE SNIP_HAS_X11=1)
+    target_link_libraries(snip-recorder PRIVATE PkgConfig::X11_DEPS)
+endif()
 
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     target_compile_options(snip-recorder PRIVATE -Wall -Wextra -Wno-unused-parameter)

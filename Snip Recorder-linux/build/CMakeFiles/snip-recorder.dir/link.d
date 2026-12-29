@@ -1,7 +1,7 @@
 snip-recorder: \
-  /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/Scrt1.o \
-  /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crti.o \
-  /usr/lib/gcc/x86_64-linux-gnu/15/crtbeginS.o \
+  /usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/Scrt1.o \
+  /usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/crti.o \
+  /usr/lib/gcc/x86_64-pc-linux-gnu/16/crtbeginS.o \
   CMakeFiles/snip-recorder.dir/src/main.cpp.o \
   CMakeFiles/snip-recorder.dir/src/ui.cpp.o \
   CMakeFiles/snip-recorder.dir/src/monitors.cpp.o \
@@ -11,152 +11,151 @@ snip-recorder: \
   CMakeFiles/snip-recorder.dir/src/recorder.cpp.o \
   CMakeFiles/snip-recorder.dir/src/timeline.cpp.o \
   CMakeFiles/snip-recorder.dir/src/window.cpp.o \
-  /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libpthread.a \
-  /usr/lib/x86_64-linux-gnu/libgtk-4.so \
-  /usr/lib/x86_64-linux-gnu/libpangocairo-1.0.so \
-  /usr/lib/x86_64-linux-gnu/libpango-1.0.so \
-  /usr/lib/x86_64-linux-gnu/libharfbuzz.so \
-  /usr/lib/x86_64-linux-gnu/libgdk_pixbuf-2.0.so \
-  /usr/lib/x86_64-linux-gnu/libcairo-gobject.so \
-  /usr/lib/x86_64-linux-gnu/libcairo.so \
-  /usr/lib/x86_64-linux-gnu/libvulkan.so \
-  /usr/lib/x86_64-linux-gnu/libgraphene-1.0.so \
-  /usr/lib/x86_64-linux-gnu/libgstreamer-1.0.so \
-  /usr/lib/x86_64-linux-gnu/libgio-2.0.so \
-  /usr/lib/x86_64-linux-gnu/libgobject-2.0.so \
-  /usr/lib/x86_64-linux-gnu/libglib-2.0.so \
-  /usr/lib/gcc/x86_64-linux-gnu/15/libstdc++.so \
-  /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libm.so \
-  /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libm.so \
-  /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libm.so \
-  /usr/lib/x86_64-linux-gnu/libm.so.6 \
-  /usr/lib/x86_64-linux-gnu/libmvec.so.1 \
-  /usr/lib/gcc/x86_64-linux-gnu/15/libgcc_s.so \
-  /usr/lib/gcc/x86_64-linux-gnu/15/libgcc_s.so \
-  /usr/lib/gcc/x86_64-linux-gnu/15/libgcc_s.so \
-  /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libgcc_s.so.1 \
-  /usr/lib/gcc/x86_64-linux-gnu/15/libgcc.a \
-  /usr/lib/gcc/x86_64-linux-gnu/15/libgcc.a \
-  /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libc.so \
-  /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libc.so \
-  /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libc.so \
-  /usr/lib/x86_64-linux-gnu/libc.so.6 \
-  /usr/lib/x86_64-linux-gnu/libc_nonshared.a \
-  /lib64/ld-linux-x86-64.so.2 \
-  /usr/lib/gcc/x86_64-linux-gnu/15/libgcc_s.so \
-  /usr/lib/gcc/x86_64-linux-gnu/15/libgcc_s.so \
-  /usr/lib/gcc/x86_64-linux-gnu/15/libgcc_s.so \
-  /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libgcc_s.so.1 \
-  /usr/lib/gcc/x86_64-linux-gnu/15/libgcc.a \
-  /usr/lib/gcc/x86_64-linux-gnu/15/libgcc.a \
-  /usr/lib/gcc/x86_64-linux-gnu/15/crtendS.o \
-  /usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crtn.o \
-  /usr/lib/x86_64-linux-gnu/libgmodule-2.0.so.0 \
-  /usr/lib/x86_64-linux-gnu/libpangocairo-1.0.so \
-  /usr/lib/x86_64-linux-gnu/libpango-1.0.so \
-  /usr/lib/x86_64-linux-gnu/libharfbuzz.so \
-  /usr/lib/x86_64-linux-gnu/libharfbuzz-subset.so.0 \
-  /usr/lib/x86_64-linux-gnu/libfribidi.so.0 \
-  /usr/lib/x86_64-linux-gnu/libcairo-gobject.so \
-  /usr/lib/x86_64-linux-gnu/libfontconfig.so.1 \
-  /usr/lib/x86_64-linux-gnu/libepoxy.so.0 \
-  /usr/lib/x86_64-linux-gnu/libgstplay-1.0.so.0 \
-  /usr/lib/x86_64-linux-gnu/libgstvideo-1.0.so.0 \
-  /usr/lib/x86_64-linux-gnu/libgstgl-1.0.so.0 \
-  /usr/lib/x86_64-linux-gnu/libgstallocators-1.0.so.0 \
-  /usr/lib/x86_64-linux-gnu/libXi.so.6 \
-  /usr/lib/x86_64-linux-gnu/libX11.so.6 \
-  /usr/lib/x86_64-linux-gnu/libpangoft2-1.0.so.0 \
-  /usr/lib/x86_64-linux-gnu/libvulkan.so \
-  /usr/lib/x86_64-linux-gnu/libpng16.so.16 \
-  /usr/lib/x86_64-linux-gnu/libtiff.so.6 \
-  /usr/lib/x86_64-linux-gnu/libjpeg.so.8 \
-  /usr/lib/x86_64-linux-gnu/libxkbcommon.so.0 \
-  /usr/lib/x86_64-linux-gnu/libwayland-client.so.0 \
-  /usr/lib/x86_64-linux-gnu/libwayland-egl.so.1 \
-  /usr/lib/x86_64-linux-gnu/libXext.so.6 \
-  /usr/lib/x86_64-linux-gnu/libXcursor.so.1 \
-  /usr/lib/x86_64-linux-gnu/libXdamage.so.1 \
-  /usr/lib/x86_64-linux-gnu/libXfixes.so.3 \
-  /usr/lib/x86_64-linux-gnu/libXrandr.so.2 \
-  /usr/lib/x86_64-linux-gnu/libXinerama.so.1 \
-  /usr/lib/x86_64-linux-gnu/libcairo-script-interpreter.so.2 \
-  /usr/lib/x86_64-linux-gnu/libcups.so.2 \
-  /usr/lib/x86_64-linux-gnu/libcolord.so.2 \
-  /usr/lib/x86_64-linux-gnu/libglycin-2.so.0 \
-  /usr/lib/x86_64-linux-gnu/libz.so.1 \
-  /usr/lib/x86_64-linux-gnu/libfreetype.so.6 \
-  /usr/lib/x86_64-linux-gnu/libXrender.so.1 \
-  /usr/lib/x86_64-linux-gnu/libxcb.so.1 \
-  /usr/lib/x86_64-linux-gnu/libxcb-render.so.0 \
-  /usr/lib/x86_64-linux-gnu/libxcb-shm.so.0 \
-  /usr/lib/x86_64-linux-gnu/libpixman-1.so.0 \
-  /usr/lib/x86_64-linux-gnu/libmount.so.1 \
-  /usr/lib/x86_64-linux-gnu/libselinux.so.1 \
-  /usr/lib/x86_64-linux-gnu/libffi.so.8 \
-  /usr/lib/x86_64-linux-gnu/libatomic.so.1 \
-  /usr/lib/x86_64-linux-gnu/libpcre2-8.so.0 \
-  /lib64/ld-linux-x86-64.so.2 \
-  /usr/lib/x86_64-linux-gnu/libthai.so.0 \
-  /usr/lib/x86_64-linux-gnu/libgraphite2.so.3 \
-  /usr/lib/x86_64-linux-gnu/libexpat.so.1 \
-  /usr/lib/x86_64-linux-gnu/libgsttag-1.0.so.0 \
-  /usr/lib/x86_64-linux-gnu/libgstpbutils-1.0.so.0 \
-  /usr/lib/x86_64-linux-gnu/libgstbase-1.0.so.0 \
-  /usr/lib/x86_64-linux-gnu/liborc-0.4.so.0 \
-  /usr/lib/x86_64-linux-gnu/libGL.so.1 \
-  /usr/lib/x86_64-linux-gnu/libEGL.so.1 \
-  /usr/lib/x86_64-linux-gnu/libwayland-cursor.so.0 \
-  /usr/lib/x86_64-linux-gnu/libX11-xcb.so.1 \
-  /usr/lib/x86_64-linux-gnu/libgudev-1.0.so.0 \
-  /usr/lib/x86_64-linux-gnu/libdrm.so.2 \
-  /opt/wsl-mesa/lib/x86_64-linux-gnu/libgbm.so.1 \
-  /usr/lib/x86_64-linux-gnu/libwebp.so.7 \
-  /usr/lib/x86_64-linux-gnu/libzstd.so.1 \
-  /usr/lib/x86_64-linux-gnu/liblzma.so.5 \
-  /usr/lib/x86_64-linux-gnu/libLerc.so.4 \
-  /usr/lib/x86_64-linux-gnu/libjbig.so.0 \
-  /usr/lib/x86_64-linux-gnu/libdeflate.so.0 \
-  /usr/lib/x86_64-linux-gnu/liblzo2.so.2 \
-  /usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2 \
-  /usr/lib/x86_64-linux-gnu/libavahi-common.so.3 \
-  /usr/lib/x86_64-linux-gnu/libavahi-client.so.3 \
-  /usr/lib/x86_64-linux-gnu/libgnutls.so.30 \
-  /usr/lib/x86_64-linux-gnu/liblcms2.so.2 \
-  /usr/lib/x86_64-linux-gnu/libudev.so.1 \
-  /usr/lib/x86_64-linux-gnu/libseccomp.so.2 \
-  /usr/lib/x86_64-linux-gnu/libbz2.so.1.0 \
-  /usr/lib/x86_64-linux-gnu/libbrotlidec.so.1 \
-  /usr/lib/x86_64-linux-gnu/libXau.so.6 \
-  /usr/lib/x86_64-linux-gnu/libXdmcp.so.6 \
-  /usr/lib/x86_64-linux-gnu/libblkid.so.1 \
-  /usr/lib/x86_64-linux-gnu/libdatrie.so.1 \
-  /usr/lib/x86_64-linux-gnu/libgstaudio-1.0.so.0 \
-  /usr/lib/x86_64-linux-gnu/libGLdispatch.so.0 \
-  /usr/lib/x86_64-linux-gnu/libGLX.so.0 \
-  /usr/lib/x86_64-linux-gnu/libsharpyuv.so.0 \
-  /usr/lib/x86_64-linux-gnu/libkrb5.so.3 \
-  /usr/lib/x86_64-linux-gnu/libk5crypto.so.3 \
-  /usr/lib/x86_64-linux-gnu/libcom_err.so.2 \
-  /usr/lib/x86_64-linux-gnu/libkrb5support.so.0 \
-  /usr/lib/x86_64-linux-gnu/libdbus-1.so.3 \
-  /usr/lib/x86_64-linux-gnu/libp11-kit.so.0 \
-  /usr/lib/x86_64-linux-gnu/libidn2.so.0 \
-  /usr/lib/x86_64-linux-gnu/libunistring.so.5 \
-  /usr/lib/x86_64-linux-gnu/libtasn1.so.6 \
-  /usr/lib/x86_64-linux-gnu/libhogweed.so.6 \
-  /usr/lib/x86_64-linux-gnu/libnettle.so.8 \
-  /usr/lib/x86_64-linux-gnu/libgmp.so.10 \
-  /usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1 \
-  /usr/lib/x86_64-linux-gnu/libkeyutils.so.1 \
-  /usr/lib/x86_64-linux-gnu/libresolv.so.2 \
-  /usr/lib/x86_64-linux-gnu/libsystemd.so.0
+  /usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libpthread.a \
+  /usr/lib/libgstreamer-1.0.so \
+  /usr/lib/libgtk-4.so \
+  /usr/lib/libpangocairo-1.0.so \
+  /usr/lib/libpango-1.0.so \
+  /usr/lib/libharfbuzz.so \
+  /usr/lib/libgdk_pixbuf-2.0.so \
+  /usr/lib/libcairo-gobject.so \
+  /usr/lib/libcairo.so \
+  /usr/lib/libvulkan.so \
+  /usr/lib/libgraphene-1.0.so \
+  /usr/lib/libgio-2.0.so \
+  /usr/lib/libgobject-2.0.so \
+  /usr/lib/libglib-2.0.so \
+  /usr/lib/libX11.so \
+  /usr/lib/gcc/x86_64-pc-linux-gnu/16/libstdc++.so \
+  /usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libm.so \
+  /usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libm.so \
+  /usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libm.so \
+  /usr/lib/libm.so.6 \
+  /usr/lib/libmvec.so.1 \
+  /usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc_s.so \
+  /usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc_s.so \
+  /usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc_s.so \
+  /usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libgcc_s.so.1 \
+  /usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc.a \
+  /usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc.a \
+  /usr/lib/gcc/x86_64-pc-linux-gnu/16/libatomic_asneeded.so \
+  /usr/lib/gcc/x86_64-pc-linux-gnu/16/libatomic_asneeded.so \
+  /usr/lib/gcc/x86_64-pc-linux-gnu/16/libatomic_asneeded.so \
+  /usr/lib/gcc/x86_64-pc-linux-gnu/16/libatomic.so \
+  /usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libc.so \
+  /usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libc.so \
+  /usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libc.so \
+  /usr/lib/libc.so.6 \
+  /usr/lib/libc_nonshared.a \
+  /usr/lib/ld-linux-x86-64.so.2 \
+  /usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc_s.so \
+  /usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc_s.so \
+  /usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc_s.so \
+  /usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libgcc_s.so.1 \
+  /usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc.a \
+  /usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc.a \
+  /usr/lib/gcc/x86_64-pc-linux-gnu/16/crtendS.o \
+  /usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/crtn.o \
+  /usr/lib/libgmodule-2.0.so.0 \
+  /usr/lib/libunwind.so.8 \
+  /usr/lib/libdw.so.1 \
+  /usr/lib/libharfbuzz-subset.so.0 \
+  /usr/lib/libfribidi.so.0 \
+  /usr/lib/libfontconfig.so.1 \
+  /usr/lib/libepoxy.so.0 \
+  /usr/lib/libgstplay-1.0.so.0 \
+  /usr/lib/libgstvideo-1.0.so.0 \
+  /usr/lib/libgstgl-1.0.so.0 \
+  /usr/lib/libgstallocators-1.0.so.0 \
+  /usr/lib/libXi.so.6 \
+  /usr/lib/libpangoft2-1.0.so.0 \
+  /usr/lib/libcloudproviders.so.0 \
+  /usr/lib/libtinysparql-3.0.so.0 \
+  /usr/lib/libpng16.so.16 \
+  /usr/lib/libtiff.so.6 \
+  /usr/lib/libjpeg.so.8 \
+  /usr/lib/libxkbcommon.so.0 \
+  /usr/lib/libwayland-client.so.0 \
+  /usr/lib/libwayland-egl.so.1 \
+  /usr/lib/libXext.so.6 \
+  /usr/lib/libXcursor.so.1 \
+  /usr/lib/libXdamage.so.1 \
+  /usr/lib/libXfixes.so.3 \
+  /usr/lib/libXrandr.so.2 \
+  /usr/lib/libXinerama.so.1 \
+  /usr/lib/libcairo-script-interpreter.so.2 \
+  /usr/lib/libcups.so.2 \
+  /usr/lib/libcolord.so.2 \
+  /usr/lib/libthai.so.0 \
+  /usr/lib/libfreetype.so.6 \
+  /usr/lib/libgraphite2.so.3 \
+  /usr/lib/libglycin-2.so.0 \
+  /usr/lib/libz.so.1 \
+  /usr/lib/libXrender.so.1 \
+  /usr/lib/libxcb.so.1 \
+  /usr/lib/libxcb-render.so.0 \
+  /usr/lib/libxcb-shm.so.0 \
+  /usr/lib/libpixman-1.so.0 \
+  /usr/lib/libmount.so.1 \
+  /usr/lib/libffi.so.8 \
+  /usr/lib/libpcre2-8.so.0 \
+  /usr/lib/ld-linux-x86-64.so.2 \
+  /usr/lib/liblzma.so.5 \
+  /usr/lib/libelf.so.1 \
+  /usr/lib/libzstd.so.1 \
+  /usr/lib/libbz2.so.1.0 \
+  /usr/lib/libexpat.so.1 \
+  /usr/lib/libgsttag-1.0.so.0 \
+  /usr/lib/libgstpbutils-1.0.so.0 \
+  /usr/lib/libgstbase-1.0.so.0 \
+  /usr/lib/liborc-0.4.so.0 \
+  /usr/lib/libEGL.so.1 \
+  /usr/lib/libGLX.so.0 \
+  /usr/lib/libwayland-cursor.so.0 \
+  /usr/lib/libX11-xcb.so.1 \
+  /usr/lib/libgudev-1.0.so.0 \
+  /usr/lib/libdrm.so.2 \
+  /usr/lib/libgbm.so.1 \
+  /usr/lib/libjson-glib-1.0.so.0 \
+  /usr/lib/libxml2.so.16 \
+  /usr/lib/libsqlite3.so.0 \
+  /usr/lib/libdeflate.so.0 \
+  /usr/lib/libjbig.so.2.2 \
+  /usr/lib/libwebp.so.7 \
+  /usr/lib/liblzo2.so.2 \
+  /usr/lib/libavahi-common.so.3 \
+  /usr/lib/libavahi-client.so.3 \
+  /usr/lib/libgnutls.so.30 \
+  /usr/lib/liblcms2.so.2 \
+  /usr/lib/libudev.so.1 \
+  /usr/lib/libdatrie.so.1 \
+  /usr/lib/libbrotlidec.so.1 \
+  /usr/lib/libseccomp.so.2 \
+  /usr/lib/libXau.so.6 \
+  /usr/lib/libXdmcp.so.6 \
+  /usr/lib/libblkid.so.1 \
+  /usr/lib/libsystemd.so.0 \
+  /usr/lib/libgstaudio-1.0.so.0 \
+  /usr/lib/libGLdispatch.so.0 \
+  /usr/lib/libicuuc.so.78 \
+  /usr/lib/libsharpyuv.so.0 \
+  /usr/lib/libdbus-1.so.3 \
+  /usr/lib/libleancrypto.so.1.9 \
+  /usr/lib/libp11-kit.so.0 \
+  /usr/lib/libidn2.so.0 \
+  /usr/lib/libunistring.so.5 \
+  /usr/lib/libtasn1.so.6 \
+  /usr/lib/libhogweed.so.7 \
+  /usr/lib/libnettle.so.9 \
+  /usr/lib/libgmp.so.10 \
+  /usr/lib/libbrotlicommon.so.1 \
+  /usr/lib/libicudata.so.78
 
-/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/Scrt1.o:
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/Scrt1.o:
 
-/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crti.o:
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/crti.o:
 
-/usr/lib/gcc/x86_64-linux-gnu/15/crtbeginS.o:
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/crtbeginS.o:
 
 CMakeFiles/snip-recorder.dir/src/main.cpp.o:
 
@@ -176,282 +175,280 @@ CMakeFiles/snip-recorder.dir/src/timeline.cpp.o:
 
 CMakeFiles/snip-recorder.dir/src/window.cpp.o:
 
-/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libpthread.a:
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libpthread.a:
 
-/usr/lib/x86_64-linux-gnu/libgtk-4.so:
+/usr/lib/libgstreamer-1.0.so:
 
-/usr/lib/x86_64-linux-gnu/libpangocairo-1.0.so:
+/usr/lib/libgtk-4.so:
 
-/usr/lib/x86_64-linux-gnu/libpango-1.0.so:
+/usr/lib/libpangocairo-1.0.so:
 
-/usr/lib/x86_64-linux-gnu/libharfbuzz.so:
+/usr/lib/libpango-1.0.so:
 
-/usr/lib/x86_64-linux-gnu/libgdk_pixbuf-2.0.so:
+/usr/lib/libharfbuzz.so:
 
-/usr/lib/x86_64-linux-gnu/libcairo-gobject.so:
+/usr/lib/libgdk_pixbuf-2.0.so:
 
-/usr/lib/x86_64-linux-gnu/libcairo.so:
+/usr/lib/libcairo-gobject.so:
 
-/usr/lib/x86_64-linux-gnu/libvulkan.so:
+/usr/lib/libcairo.so:
 
-/usr/lib/x86_64-linux-gnu/libgraphene-1.0.so:
+/usr/lib/libvulkan.so:
 
-/usr/lib/x86_64-linux-gnu/libgstreamer-1.0.so:
+/usr/lib/libgraphene-1.0.so:
 
-/usr/lib/x86_64-linux-gnu/libgio-2.0.so:
+/usr/lib/libgio-2.0.so:
 
-/usr/lib/x86_64-linux-gnu/libgobject-2.0.so:
+/usr/lib/libgobject-2.0.so:
 
-/usr/lib/x86_64-linux-gnu/libglib-2.0.so:
+/usr/lib/libglib-2.0.so:
 
-/usr/lib/gcc/x86_64-linux-gnu/15/libstdc++.so:
+/usr/lib/libX11.so:
 
-/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libm.so:
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/libstdc++.so:
 
-/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libm.so:
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libm.so:
 
-/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libm.so:
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libm.so:
 
-/usr/lib/x86_64-linux-gnu/libm.so.6:
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libm.so:
 
-/usr/lib/x86_64-linux-gnu/libmvec.so.1:
+/usr/lib/libm.so.6:
 
-/usr/lib/gcc/x86_64-linux-gnu/15/libgcc_s.so:
+/usr/lib/libmvec.so.1:
 
-/usr/lib/gcc/x86_64-linux-gnu/15/libgcc_s.so:
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc_s.so:
 
-/usr/lib/gcc/x86_64-linux-gnu/15/libgcc_s.so:
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc_s.so:
 
-/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libgcc_s.so.1:
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc_s.so:
 
-/usr/lib/gcc/x86_64-linux-gnu/15/libgcc.a:
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libgcc_s.so.1:
 
-/usr/lib/gcc/x86_64-linux-gnu/15/libgcc.a:
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc.a:
 
-/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libc.so:
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc.a:
 
-/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libc.so:
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/libatomic_asneeded.so:
 
-/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libc.so:
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/libatomic_asneeded.so:
 
-/usr/lib/x86_64-linux-gnu/libc.so.6:
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/libatomic_asneeded.so:
 
-/usr/lib/x86_64-linux-gnu/libc_nonshared.a:
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/libatomic.so:
 
-/lib64/ld-linux-x86-64.so.2:
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libc.so:
 
-/usr/lib/gcc/x86_64-linux-gnu/15/libgcc_s.so:
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libc.so:
 
-/usr/lib/gcc/x86_64-linux-gnu/15/libgcc_s.so:
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libc.so:
 
-/usr/lib/gcc/x86_64-linux-gnu/15/libgcc_s.so:
+/usr/lib/libc.so.6:
 
-/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/libgcc_s.so.1:
+/usr/lib/libc_nonshared.a:
 
-/usr/lib/gcc/x86_64-linux-gnu/15/libgcc.a:
+/usr/lib/ld-linux-x86-64.so.2:
 
-/usr/lib/gcc/x86_64-linux-gnu/15/libgcc.a:
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc_s.so:
 
-/usr/lib/gcc/x86_64-linux-gnu/15/crtendS.o:
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc_s.so:
 
-/usr/lib/gcc/x86_64-linux-gnu/15/../../../x86_64-linux-gnu/crtn.o:
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc_s.so:
 
-/usr/lib/x86_64-linux-gnu/libgmodule-2.0.so.0:
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/libgcc_s.so.1:
 
-/usr/lib/x86_64-linux-gnu/libpangocairo-1.0.so:
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc.a:
 
-/usr/lib/x86_64-linux-gnu/libpango-1.0.so:
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/libgcc.a:
 
-/usr/lib/x86_64-linux-gnu/libharfbuzz.so:
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/crtendS.o:
 
-/usr/lib/x86_64-linux-gnu/libharfbuzz-subset.so.0:
+/usr/lib/gcc/x86_64-pc-linux-gnu/16/../../../../lib/crtn.o:
 
-/usr/lib/x86_64-linux-gnu/libfribidi.so.0:
+/usr/lib/libgmodule-2.0.so.0:
 
-/usr/lib/x86_64-linux-gnu/libcairo-gobject.so:
+/usr/lib/libunwind.so.8:
 
-/usr/lib/x86_64-linux-gnu/libfontconfig.so.1:
+/usr/lib/libdw.so.1:
 
-/usr/lib/x86_64-linux-gnu/libepoxy.so.0:
+/usr/lib/libharfbuzz-subset.so.0:
 
-/usr/lib/x86_64-linux-gnu/libgstplay-1.0.so.0:
+/usr/lib/libfribidi.so.0:
 
-/usr/lib/x86_64-linux-gnu/libgstvideo-1.0.so.0:
+/usr/lib/libfontconfig.so.1:
 
-/usr/lib/x86_64-linux-gnu/libgstgl-1.0.so.0:
+/usr/lib/libepoxy.so.0:
 
-/usr/lib/x86_64-linux-gnu/libgstallocators-1.0.so.0:
+/usr/lib/libgstplay-1.0.so.0:
 
-/usr/lib/x86_64-linux-gnu/libXi.so.6:
+/usr/lib/libgstvideo-1.0.so.0:
 
-/usr/lib/x86_64-linux-gnu/libX11.so.6:
+/usr/lib/libgstgl-1.0.so.0:
 
-/usr/lib/x86_64-linux-gnu/libpangoft2-1.0.so.0:
+/usr/lib/libgstallocators-1.0.so.0:
 
-/usr/lib/x86_64-linux-gnu/libvulkan.so:
+/usr/lib/libXi.so.6:
 
-/usr/lib/x86_64-linux-gnu/libpng16.so.16:
+/usr/lib/libpangoft2-1.0.so.0:
 
-/usr/lib/x86_64-linux-gnu/libtiff.so.6:
+/usr/lib/libcloudproviders.so.0:
 
-/usr/lib/x86_64-linux-gnu/libjpeg.so.8:
+/usr/lib/libtinysparql-3.0.so.0:
 
-/usr/lib/x86_64-linux-gnu/libxkbcommon.so.0:
+/usr/lib/libpng16.so.16:
 
-/usr/lib/x86_64-linux-gnu/libwayland-client.so.0:
+/usr/lib/libtiff.so.6:
 
-/usr/lib/x86_64-linux-gnu/libwayland-egl.so.1:
+/usr/lib/libjpeg.so.8:
 
-/usr/lib/x86_64-linux-gnu/libXext.so.6:
+/usr/lib/libxkbcommon.so.0:
 
-/usr/lib/x86_64-linux-gnu/libXcursor.so.1:
+/usr/lib/libwayland-client.so.0:
 
-/usr/lib/x86_64-linux-gnu/libXdamage.so.1:
+/usr/lib/libwayland-egl.so.1:
 
-/usr/lib/x86_64-linux-gnu/libXfixes.so.3:
+/usr/lib/libXext.so.6:
 
-/usr/lib/x86_64-linux-gnu/libXrandr.so.2:
+/usr/lib/libXcursor.so.1:
 
-/usr/lib/x86_64-linux-gnu/libXinerama.so.1:
+/usr/lib/libXdamage.so.1:
 
-/usr/lib/x86_64-linux-gnu/libcairo-script-interpreter.so.2:
+/usr/lib/libXfixes.so.3:
 
-/usr/lib/x86_64-linux-gnu/libcups.so.2:
+/usr/lib/libXrandr.so.2:
 
-/usr/lib/x86_64-linux-gnu/libcolord.so.2:
+/usr/lib/libXinerama.so.1:
 
-/usr/lib/x86_64-linux-gnu/libglycin-2.so.0:
+/usr/lib/libcairo-script-interpreter.so.2:
 
-/usr/lib/x86_64-linux-gnu/libz.so.1:
+/usr/lib/libcups.so.2:
 
-/usr/lib/x86_64-linux-gnu/libfreetype.so.6:
+/usr/lib/libcolord.so.2:
 
-/usr/lib/x86_64-linux-gnu/libXrender.so.1:
+/usr/lib/libthai.so.0:
 
-/usr/lib/x86_64-linux-gnu/libxcb.so.1:
+/usr/lib/libfreetype.so.6:
 
-/usr/lib/x86_64-linux-gnu/libxcb-render.so.0:
+/usr/lib/libgraphite2.so.3:
 
-/usr/lib/x86_64-linux-gnu/libxcb-shm.so.0:
+/usr/lib/libglycin-2.so.0:
 
-/usr/lib/x86_64-linux-gnu/libpixman-1.so.0:
+/usr/lib/libz.so.1:
 
-/usr/lib/x86_64-linux-gnu/libmount.so.1:
+/usr/lib/libXrender.so.1:
 
-/usr/lib/x86_64-linux-gnu/libselinux.so.1:
+/usr/lib/libxcb.so.1:
 
-/usr/lib/x86_64-linux-gnu/libffi.so.8:
+/usr/lib/libxcb-render.so.0:
 
-/usr/lib/x86_64-linux-gnu/libatomic.so.1:
+/usr/lib/libxcb-shm.so.0:
 
-/usr/lib/x86_64-linux-gnu/libpcre2-8.so.0:
+/usr/lib/libpixman-1.so.0:
 
-/lib64/ld-linux-x86-64.so.2:
+/usr/lib/libmount.so.1:
 
-/usr/lib/x86_64-linux-gnu/libthai.so.0:
+/usr/lib/libffi.so.8:
 
-/usr/lib/x86_64-linux-gnu/libgraphite2.so.3:
+/usr/lib/libpcre2-8.so.0:
 
-/usr/lib/x86_64-linux-gnu/libexpat.so.1:
+/usr/lib/ld-linux-x86-64.so.2:
 
-/usr/lib/x86_64-linux-gnu/libgsttag-1.0.so.0:
+/usr/lib/liblzma.so.5:
 
-/usr/lib/x86_64-linux-gnu/libgstpbutils-1.0.so.0:
+/usr/lib/libelf.so.1:
 
-/usr/lib/x86_64-linux-gnu/libgstbase-1.0.so.0:
+/usr/lib/libzstd.so.1:
 
-/usr/lib/x86_64-linux-gnu/liborc-0.4.so.0:
+/usr/lib/libbz2.so.1.0:
 
-/usr/lib/x86_64-linux-gnu/libGL.so.1:
+/usr/lib/libexpat.so.1:
 
-/usr/lib/x86_64-linux-gnu/libEGL.so.1:
+/usr/lib/libgsttag-1.0.so.0:
 
-/usr/lib/x86_64-linux-gnu/libwayland-cursor.so.0:
+/usr/lib/libgstpbutils-1.0.so.0:
 
-/usr/lib/x86_64-linux-gnu/libX11-xcb.so.1:
+/usr/lib/libgstbase-1.0.so.0:
 
-/usr/lib/x86_64-linux-gnu/libgudev-1.0.so.0:
+/usr/lib/liborc-0.4.so.0:
 
-/usr/lib/x86_64-linux-gnu/libdrm.so.2:
+/usr/lib/libEGL.so.1:
 
-/opt/wsl-mesa/lib/x86_64-linux-gnu/libgbm.so.1:
+/usr/lib/libGLX.so.0:
 
-/usr/lib/x86_64-linux-gnu/libwebp.so.7:
+/usr/lib/libwayland-cursor.so.0:
 
-/usr/lib/x86_64-linux-gnu/libzstd.so.1:
+/usr/lib/libX11-xcb.so.1:
 
-/usr/lib/x86_64-linux-gnu/liblzma.so.5:
+/usr/lib/libgudev-1.0.so.0:
 
-/usr/lib/x86_64-linux-gnu/libLerc.so.4:
+/usr/lib/libdrm.so.2:
 
-/usr/lib/x86_64-linux-gnu/libjbig.so.0:
+/usr/lib/libgbm.so.1:
 
-/usr/lib/x86_64-linux-gnu/libdeflate.so.0:
+/usr/lib/libjson-glib-1.0.so.0:
 
-/usr/lib/x86_64-linux-gnu/liblzo2.so.2:
+/usr/lib/libxml2.so.16:
 
-/usr/lib/x86_64-linux-gnu/libgssapi_krb5.so.2:
+/usr/lib/libsqlite3.so.0:
 
-/usr/lib/x86_64-linux-gnu/libavahi-common.so.3:
+/usr/lib/libdeflate.so.0:
 
-/usr/lib/x86_64-linux-gnu/libavahi-client.so.3:
+/usr/lib/libjbig.so.2.2:
 
-/usr/lib/x86_64-linux-gnu/libgnutls.so.30:
+/usr/lib/libwebp.so.7:
 
-/usr/lib/x86_64-linux-gnu/liblcms2.so.2:
+/usr/lib/liblzo2.so.2:
 
-/usr/lib/x86_64-linux-gnu/libudev.so.1:
+/usr/lib/libavahi-common.so.3:
 
-/usr/lib/x86_64-linux-gnu/libseccomp.so.2:
+/usr/lib/libavahi-client.so.3:
 
-/usr/lib/x86_64-linux-gnu/libbz2.so.1.0:
+/usr/lib/libgnutls.so.30:
 
-/usr/lib/x86_64-linux-gnu/libbrotlidec.so.1:
+/usr/lib/liblcms2.so.2:
 
-/usr/lib/x86_64-linux-gnu/libXau.so.6:
+/usr/lib/libudev.so.1:
 
-/usr/lib/x86_64-linux-gnu/libXdmcp.so.6:
+/usr/lib/libdatrie.so.1:
 
-/usr/lib/x86_64-linux-gnu/libblkid.so.1:
+/usr/lib/libbrotlidec.so.1:
 
-/usr/lib/x86_64-linux-gnu/libdatrie.so.1:
+/usr/lib/libseccomp.so.2:
 
-/usr/lib/x86_64-linux-gnu/libgstaudio-1.0.so.0:
+/usr/lib/libXau.so.6:
 
-/usr/lib/x86_64-linux-gnu/libGLdispatch.so.0:
+/usr/lib/libXdmcp.so.6:
 
-/usr/lib/x86_64-linux-gnu/libGLX.so.0:
+/usr/lib/libblkid.so.1:
 
-/usr/lib/x86_64-linux-gnu/libsharpyuv.so.0:
+/usr/lib/libsystemd.so.0:
 
-/usr/lib/x86_64-linux-gnu/libkrb5.so.3:
+/usr/lib/libgstaudio-1.0.so.0:
 
-/usr/lib/x86_64-linux-gnu/libk5crypto.so.3:
+/usr/lib/libGLdispatch.so.0:
 
-/usr/lib/x86_64-linux-gnu/libcom_err.so.2:
+/usr/lib/libicuuc.so.78:
 
-/usr/lib/x86_64-linux-gnu/libkrb5support.so.0:
+/usr/lib/libsharpyuv.so.0:
 
-/usr/lib/x86_64-linux-gnu/libdbus-1.so.3:
+/usr/lib/libdbus-1.so.3:
 
-/usr/lib/x86_64-linux-gnu/libp11-kit.so.0:
+/usr/lib/libleancrypto.so.1.9:
 
-/usr/lib/x86_64-linux-gnu/libidn2.so.0:
+/usr/lib/libp11-kit.so.0:
 
-/usr/lib/x86_64-linux-gnu/libunistring.so.5:
+/usr/lib/libidn2.so.0:
 
-/usr/lib/x86_64-linux-gnu/libtasn1.so.6:
+/usr/lib/libunistring.so.5:
 
-/usr/lib/x86_64-linux-gnu/libhogweed.so.6:
+/usr/lib/libtasn1.so.6:
 
-/usr/lib/x86_64-linux-gnu/libnettle.so.8:
+/usr/lib/libhogweed.so.7:
 
-/usr/lib/x86_64-linux-gnu/libgmp.so.10:
+/usr/lib/libnettle.so.9:
 
-/usr/lib/x86_64-linux-gnu/libbrotlicommon.so.1:
+/usr/lib/libgmp.so.10:
 
-/usr/lib/x86_64-linux-gnu/libkeyutils.so.1:
+/usr/lib/libbrotlicommon.so.1:
 
-/usr/lib/x86_64-linux-gnu/libresolv.so.2:
-
-/usr/lib/x86_64-linux-gnu/libsystemd.so.0:
+/usr/lib/libicudata.so.78:

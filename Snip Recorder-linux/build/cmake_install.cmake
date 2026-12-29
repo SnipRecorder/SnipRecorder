@@ -1,4 +1,4 @@
-# Install script for directory: /home/user/git_&_github/SnipRecorder/Snip Recorder-linux
+# Install script for directory: /home/affogato/Git & Github/SnipRecorder/Snip Recorder-linux
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)
@@ -29,7 +29,7 @@ endif()
 
 # Install shared libraries without execute permission?
 if(NOT DEFINED CMAKE_INSTALL_SO_NO_EXE)
-  set(CMAKE_INSTALL_SO_NO_EXE "1")
+  set(CMAKE_INSTALL_SO_NO_EXE "0")
 endif()
 
 # Is this installation the result of a crosscompile?
@@ -49,7 +49,7 @@ if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT
          FILE "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/bin/snip-recorder"
          RPATH "")
   endif()
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/bin" TYPE EXECUTABLE FILES "/home/user/git_&_github/SnipRecorder/Snip Recorder-linux/build/snip-recorder")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/bin" TYPE EXECUTABLE FILES "/home/affogato/Git & Github/SnipRecorder/Snip Recorder-linux/build/snip-recorder")
   if(EXISTS "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/bin/snip-recorder" AND
      NOT IS_SYMLINK "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}/bin/snip-recorder")
     if(CMAKE_INSTALL_DO_STRIP)
@@ -59,17 +59,17 @@ if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
-  include("/home/user/git_&_github/SnipRecorder/Snip Recorder-linux/build/CMakeFiles/snip-recorder.dir/install-cxx-module-bmi-Release.cmake" OPTIONAL)
+  include("/home/affogato/Git & Github/SnipRecorder/Snip Recorder-linux/build/CMakeFiles/snip-recorder.dir/install-cxx-module-bmi-Release.cmake" OPTIONAL)
 endif()
 
 if(CMAKE_INSTALL_COMPONENT STREQUAL "Unspecified" OR NOT CMAKE_INSTALL_COMPONENT)
-  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/256x256/apps" TYPE FILE RENAME "io.github.sniprecorder.SnipRecorder.png" FILES "/home/user/git_&_github/SnipRecorder/Snip Recorder-linux/assets/logo.png")
+  file(INSTALL DESTINATION "${CMAKE_INSTALL_PREFIX}/share/icons/hicolor/256x256/apps" TYPE FILE RENAME "io.github.sniprecorder.SnipRecorder.png" FILES "/home/affogato/Git & Github/SnipRecorder/Snip Recorder-linux/assets/logo.png")
 endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
        "${CMAKE_INSTALL_MANIFEST_FILES}")
 if(CMAKE_INSTALL_LOCAL_ONLY)
-  file(WRITE "/home/user/git_&_github/SnipRecorder/Snip Recorder-linux/build/install_local_manifest.txt"
+  file(WRITE "/home/affogato/Git & Github/SnipRecorder/Snip Recorder-linux/build/install_local_manifest.txt"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
 endif()
 if(CMAKE_INSTALL_COMPONENT)
@@ -85,6 +85,6 @@ else()
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
-  file(WRITE "/home/user/git_&_github/SnipRecorder/Snip Recorder-linux/build/${CMAKE_INSTALL_MANIFEST}"
+  file(WRITE "/home/affogato/Git & Github/SnipRecorder/Snip Recorder-linux/build/${CMAKE_INSTALL_MANIFEST}"
      "${CMAKE_INSTALL_MANIFEST_CONTENT}")
 endif()
