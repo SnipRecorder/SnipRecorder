@@ -5,6 +5,11 @@
 #include <algorithm>
 #include <cmath>
 
+#ifdef SNIP_HAS_X11
+#include <gdk/x11/gdkx.h>
+#include <X11/Xlib.h>
+#endif
+
 namespace snip {
 
 namespace {
@@ -94,7 +99,47 @@ void RecordingFrame::show(const Rect& area, int source_w, int source_h) {
         gtk_window_maximize(GTK_WINDOW(window_));
     } else {
         border->full_window = true;
-        gtk_window_set_default_size(GTK_WINDOW(window_), area.w + 6, area.h + 6);
+        int bx = std::max(0, area.x - 3);
+        int by = std::max(0, area.y - 3);
+        int bw = (area.x + area.w + 3) - bx;
+        int bh = (area.y + area.h + 3) - by;
+        if (source_w > 0) bw = std::min(bw, source_w - bx);
+        if (source_h > 0) bh = std::min(bh, source_h - by);
+        gtk_window_set_default_size(GTK_WINDOW(window_), bw, bh);
+#ifdef SNIP_HAS_X11
+        struct FrameGeom { int x, y, w, h; };
+        auto* fg = new FrameGeom{bx, by, bw, bh};
+        g_object_set_data_full(G_OBJECT(window_), "snip-frame-geom", fg, [](gpointer p) {
+            delete static_cast<FrameGeom*>(p);
+        });
+        g_signal_connect(window_, "realize", G_CALLBACK(+[](GtkWidget* w, gpointer) {
+            auto* g = static_cast<FrameGeom*>(g_object_get_data(G_OBJECT(w), "snip-frame-geom"));
+            GdkSurface* surf = gtk_native_get_surface(GTK_NATIVE(w));
+            if (!g || !surf || !GDK_IS_X11_SURFACE(surf)) return;
+            GdkDisplay* disp = gdk_surface_get_display(surf);
+            if (!GDK_IS_X11_DISPLAY(disp)) return;
+            Display* xdisp = gdk_x11_display_get_xdisplay(disp);
+            Window xid = gdk_x11_surface_get_xid(surf);
+            XSetWindowAttributes attrs{};
+            attrs.override_redirect = True;
+            XChangeWindowAttributes(xdisp, xid, CWOverrideRedirect, &attrs);
+            XMoveResizeWindow(xdisp, xid, g->x, g->y,
+                              static_cast<unsigned int>(g->w), static_cast<unsigned int>(g->h));
+        }), nullptr);
+        g_signal_connect(window_, "map", G_CALLBACK(+[](GtkWidget* w, gpointer) {
+            auto* g = static_cast<FrameGeom*>(g_object_get_data(G_OBJECT(w), "snip-frame-geom"));
+            GdkSurface* surf = gtk_native_get_surface(GTK_NATIVE(w));
+            if (!g || !surf || !GDK_IS_X11_SURFACE(surf)) return;
+            GdkDisplay* disp = gdk_surface_get_display(surf);
+            if (!GDK_IS_X11_DISPLAY(disp)) return;
+            Display* xdisp = gdk_x11_display_get_xdisplay(disp);
+            Window xid = gdk_x11_surface_get_xid(surf);
+            XMoveResizeWindow(xdisp, xid, g->x, g->y,
+                              static_cast<unsigned int>(g->w), static_cast<unsigned int>(g->h));
+            XRaiseWindow(xdisp, xid);
+            XFlush(xdisp);
+        }), nullptr);
+#endif
     }
 
     gtk_window_set_child(GTK_WINDOW(window_), GTK_WIDGET(border));
