@@ -62,6 +62,10 @@ elif gst-inspect-1.0 vp8enc >/dev/null 2>&1; then
 fi
 
 echo "==> Building native C++ binary..."
+if [ -f "$BUILD_DIR/CMakeCache.txt" ] && ! grep -qF "CMAKE_HOME_DIRECTORY:INTERNAL=$APP_DIR" "$BUILD_DIR/CMakeCache.txt"; then
+    echo "  Cleaning stale CMake cache from another path..."
+    rm -rf "$BUILD_DIR"
+fi
 cmake -S "$APP_DIR" -B "$BUILD_DIR" -DCMAKE_BUILD_TYPE=Release
 cmake --build "$BUILD_DIR" -j"$(nproc)"
 
