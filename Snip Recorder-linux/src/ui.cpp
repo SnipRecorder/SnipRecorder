@@ -192,7 +192,11 @@ void Palette::install_css() {
             display, GTK_STYLE_PROVIDER(provider_), GTK_STYLE_PROVIDER_PRIORITY_APPLICATION);
     }
     std::ostringstream css;
-    css << "window:not(.snip-overlay):not(.snip-frame), .app-root { background-color: " << surface << "; color: " << on_surface
+    css << "window:not(.snip-overlay):not(.snip-frame):not(.snip-main) { background-color: " << surface << "; color: " << on_surface
+        << "; font-family: 'Inter', 'Cantarell', 'Noto Sans', sans-serif; font-size: 14px; }\n"
+        << "window.snip-main, window.snip-main.background { background: transparent; background-color: transparent; background-image: none; border: none; box-shadow: none; }\n"
+        << ".app-root { background-color: " << surface << "; color: " << on_surface
+        << "; border-radius: 8px; border: 1px solid " << outline
         << "; font-family: 'Inter', 'Cantarell', 'Noto Sans', sans-serif; font-size: 14px; }\n"
         << "window.snip-overlay, window.snip-overlay.background, window.snip-frame, window.snip-frame.background { background: transparent; background-color: transparent; background-image: none; border: none; box-shadow: none; }\n"
         << ".titlebar-surface { background-color: " << surface << "; }\n"
