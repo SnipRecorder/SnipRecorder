@@ -38,8 +38,20 @@ GtkWidget* make_swatch_dot(const char* color_a, const char* color_b) {
 }
 
 std::string find_logo_path() {
-    fs::path p = fs::path(SNIP_SOURCE_DIR) / "assets" / "logo.png";
-    if (fs::exists(p)) return p.string();
+    std::error_code ec;
+    fs::path exe = fs::read_symlink("/proc/self/exe", ec);
+    if (!ec) {
+        // Portable archive: assets/ beside the program. Packages: ../share/icons.
+        const fs::path dir = exe.parent_path();
+        const fs::path beside = dir / "assets" / "logo.png";
+        if (fs::exists(beside, ec)) return beside.string();
+        const fs::path shared = dir.parent_path() / "share/icons/hicolor/256x256/apps" /
+                                (std::string(SNIP_APP_ID) + ".png");
+        if (fs::exists(shared, ec)) return shared.string();
+    }
+    // Running from the build folder during development
+    const fs::path source = fs::path(SNIP_SOURCE_DIR) / "assets" / "logo.png";
+    if (fs::exists(source, ec)) return source.string();
     return "";
 }
 

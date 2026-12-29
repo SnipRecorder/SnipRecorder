@@ -32,3 +32,9 @@ setup-bin/
 *.log
 *.tmp
 *.bak
+
+# Release script output
+Release-Files/
+build-logs/
+release-work/
+release-notes.md
