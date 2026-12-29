@@ -1,0 +1,34 @@
+# Editors & IDEs
+.vscode/
+.vs/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Linux (CMake / C++ build output)
+Snip Recorder-linux/build/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+*.o
+*.d
+
+# Windows (.NET / Visual Studio / Installer)
+bin/
+obj/
+setup-bin/
+*.user
+*.suo
+*.nupkg
+
+# Logs & temp files
+*.log
+*.tmp
+*.bak

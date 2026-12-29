@@ -14,6 +14,13 @@
 #include <filesystem>
 #include <fstream>
 
+#ifdef SNIP_HAS_X11
+#include <gdk/x11/gdkx.h>
+#include <X11/Xatom.h>
+#include <X11/Xlib.h>
+#include <X11/Xutil.h>
+#endif
+
 namespace fs = std::filesystem;
 
 namespace snip {
@@ -561,12 +568,60 @@ void open_overlay(const std::string& bg_path, std::function<void(std::optional<S
     gtk_widget_add_css_class(ctx->window, "snip-overlay");
     gtk_window_set_decorated(GTK_WINDOW(ctx->window), FALSE);
     gtk_window_set_title(GTK_WINDOW(ctx->window), "Snip Recorder Overlay");
-    if (texture) {
-        gtk_window_fullscreen(GTK_WINDOW(ctx->window));
+    Rect desk = desktop_bounds();
+    int mon_scale = std::max(1, mons[0].scale);
+    if (is_wayland()) {
+        if (texture) {
+            gtk_window_fullscreen(GTK_WINDOW(ctx->window));
+        } else {
+            // Without a captured screenshot, use maximize() instead of fullscreen()
+            // so GNOME Mutter does NOT draw an opaque black backdrop behind the overlay.
+            gtk_window_maximize(GTK_WINDOW(ctx->window));
+        }
     } else {
-        // Without a captured screenshot, use maximize() instead of fullscreen()
-        // so GNOME Mutter does NOT draw an opaque black backdrop behind the overlay.
-        gtk_window_maximize(GTK_WINDOW(ctx->window));
+        int win_w = std::max(1, ctx->img_w / mon_scale);
+        int win_h = std::max(1, ctx->img_h / mon_scale);
+        gtk_window_set_default_size(GTK_WINDOW(ctx->window), win_w, win_h);
+#ifdef SNIP_HAS_X11
+        g_signal_connect(ctx->window, "realize", G_CALLBACK(+[](GtkWidget* w, gpointer data) {
+            auto* c = static_cast<OverlayCtx*>(data);
+            GdkSurface* surf = gtk_native_get_surface(GTK_NATIVE(w));
+            if (!surf || !GDK_IS_X11_SURFACE(surf)) return;
+            GdkDisplay* disp = gdk_surface_get_display(surf);
+            if (!GDK_IS_X11_DISPLAY(disp)) return;
+            Display* xdisp = gdk_x11_display_get_xdisplay(disp);
+            Window xid = gdk_x11_surface_get_xid(surf);
+            Atom wm_state = XInternAtom(xdisp, "_NET_WM_STATE", False);
+            Atom atoms[3];
+            atoms[0] = XInternAtom(xdisp, "_NET_WM_STATE_ABOVE", False);
+            atoms[1] = XInternAtom(xdisp, "_NET_WM_STATE_SKIP_TASKBAR", False);
+            atoms[2] = XInternAtom(xdisp, "_NET_WM_STATE_SKIP_PAGER", False);
+            XChangeProperty(xdisp, xid, wm_state, XA_ATOM, 32, PropModeReplace,
+                            reinterpret_cast<unsigned char*>(atoms), 3);
+            XSizeHints hints{};
+            hints.flags = USPosition | PPosition | USSize | PSize;
+            hints.x = 0;
+            hints.y = 0;
+            hints.width = c->img_w;
+            hints.height = c->img_h;
+            XSetWMNormalHints(xdisp, xid, &hints);
+            XMoveResizeWindow(xdisp, xid, 0, 0, static_cast<unsigned int>(c->img_w),
+                              static_cast<unsigned int>(c->img_h));
+        }), ctx);
+        g_signal_connect(ctx->window, "map", G_CALLBACK(+[](GtkWidget* w, gpointer data) {
+            auto* c = static_cast<OverlayCtx*>(data);
+            GdkSurface* surf = gtk_native_get_surface(GTK_NATIVE(w));
+            if (!surf || !GDK_IS_X11_SURFACE(surf)) return;
+            GdkDisplay* disp = gdk_surface_get_display(surf);
+            if (!GDK_IS_X11_DISPLAY(disp)) return;
+            Display* xdisp = gdk_x11_display_get_xdisplay(disp);
+            Window xid = gdk_x11_surface_get_xid(surf);
+            XMoveResizeWindow(xdisp, xid, 0, 0, static_cast<unsigned int>(c->img_w),
+                              static_cast<unsigned int>(c->img_h));
+            XRaiseWindow(xdisp, xid);
+            XFlush(xdisp);
+        }), ctx);
+#endif
     }
 
     GtkWidget* overlay = gtk_overlay_new();
@@ -596,8 +651,16 @@ void open_overlay(const std::string& bg_path, std::function<void(std::optional<S
     GtkWidget* bar_items = make_row(8);
     gtk_box_append(GTK_BOX(bar_items), mode_choice);
     gtk_box_append(GTK_BOX(bar_items), video_row);
-    gtk_box_append(GTK_BOX(bar_items), make_pill("Full screen", [ctx]() {
-        crop_and_finish(ctx, 0, 0, ctx->img_w, ctx->img_h, false);
+    gtk_box_append(GTK_BOX(bar_items), make_pill("Full screen", [ctx, mons, desk, mon_scale]() {
+        if (!is_wayland() && mons.size() > 1) {
+            int fx = std::max(0, (mons[0].bounds.x - desk.x) * mon_scale);
+            int fy = std::max(0, (mons[0].bounds.y - desk.y) * mon_scale);
+            int fw = std::min(ctx->img_w - fx, mons[0].bounds.w * mon_scale);
+            int fh = std::min(ctx->img_h - fy, mons[0].bounds.h * mon_scale);
+            crop_and_finish(ctx, fx, fy, fw, fh, false);
+        } else {
+            crop_and_finish(ctx, 0, 0, ctx->img_w, ctx->img_h, false);
+        }
     }));
     if (mons.size() > 1) {
         gtk_box_append(GTK_BOX(bar_items), make_pill("All screens", [ctx]() {
@@ -611,6 +674,10 @@ void open_overlay(const std::string& bg_path, std::function<void(std::optional<S
     gtk_widget_set_halign(bar, GTK_ALIGN_CENTER);
     gtk_widget_set_valign(bar, GTK_ALIGN_START);
     gtk_widget_set_margin_top(bar, 24);
+    if (!is_wayland() && mons.size() > 1) {
+        gtk_widget_set_margin_start(bar, std::max(0, mons[0].bounds.x - desk.x));
+        gtk_widget_set_margin_end(bar, std::max(0, (desk.x + desk.w) - (mons[0].bounds.x + mons[0].bounds.w)));
+    }
     gtk_box_append(GTK_BOX(bar), bar_items);
     gtk_overlay_add_overlay(GTK_OVERLAY(overlay), bar);
 

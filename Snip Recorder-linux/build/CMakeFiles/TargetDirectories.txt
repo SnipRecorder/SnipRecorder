@@ -1,7 +1,7 @@
-/home/user/git_&_github/SnipRecorder/Snip Recorder-linux/build/CMakeFiles/snip-recorder.dir
-/home/user/git_&_github/SnipRecorder/Snip Recorder-linux/build/CMakeFiles/edit_cache.dir
-/home/user/git_&_github/SnipRecorder/Snip Recorder-linux/build/CMakeFiles/rebuild_cache.dir
-/home/user/git_&_github/SnipRecorder/Snip Recorder-linux/build/CMakeFiles/list_install_components.dir
-/home/user/git_&_github/SnipRecorder/Snip Recorder-linux/build/CMakeFiles/install.dir
-/home/user/git_&_github/SnipRecorder/Snip Recorder-linux/build/CMakeFiles/install/local.dir
-/home/user/git_&_github/SnipRecorder/Snip Recorder-linux/build/CMakeFiles/install/strip.dir
+/home/affogato/Git & Github/SnipRecorder/Snip Recorder-linux/build/CMakeFiles/snip-recorder.dir
+/home/affogato/Git & Github/SnipRecorder/Snip Recorder-linux/build/CMakeFiles/edit_cache.dir
+/home/affogato/Git & Github/SnipRecorder/Snip Recorder-linux/build/CMakeFiles/rebuild_cache.dir
+/home/affogato/Git & Github/SnipRecorder/Snip Recorder-linux/build/CMakeFiles/list_install_components.dir
+/home/affogato/Git & Github/SnipRecorder/Snip Recorder-linux/build/CMakeFiles/install.dir
+/home/affogato/Git & Github/SnipRecorder/Snip Recorder-linux/build/CMakeFiles/install/local.dir
+/home/affogato/Git & Github/SnipRecorder/Snip Recorder-linux/build/CMakeFiles/install/strip.dir
