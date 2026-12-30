@@ -12,8 +12,6 @@ using Windows.Graphics;
 using Windows.Media.Playback;
 using Windows.Media.Core;
 using Windows.Media.Editing;
-using Windows.Media.MediaProperties;
-using Windows.Media.Transcoding;
 using Windows.Storage;
 using Windows.Storage.Pickers;
 using Windows.Storage.Streams;
@@ -31,6 +29,8 @@ public sealed partial class MainWindow : Window
     [DllImport("user32.dll")] static extern bool UnregisterHotKey(IntPtr h, int id);
     [DllImport("user32.dll")] static extern bool SetWindowDisplayAffinity(IntPtr h, uint affinity);
     [DllImport("user32.dll")] static extern uint GetDpiForWindow(IntPtr h);
+    [DllImport("dwmapi.dll")] static extern int DwmSetWindowAttribute(IntPtr h, int attribute, ref int value, int size);
+    void Cloak(int on) => DwmSetWindowAttribute(_hwnd, 13, ref on, 4); // hidden until the first dark frame
 
     readonly IntPtr _hwnd;
     readonly SubclassProc _proc;
@@ -57,6 +57,14 @@ public sealed partial class MainWindow : Window
     Monitor? _screen; // null: every screen
     Grid _scroll = null!;
     bool _mute;
+    double _volume = 1, _musicVolume = 0.8;
+    MediaPlayer? _music;
+    string? _musicPath;
+    // Black layer over the preview that shows the picture fades
+    readonly Border _shade = new() { Background = new SolidColorBrush(Microsoft.UI.Colors.Black), Opacity = 0, IsHitTestVisible = false };
+    Panel _speeds = null!;
+    static readonly double[] Speeds = { 0.5, 1, 1.25, 1.5, 2, 4 };
+    Slider _volumeSlider = null!;
     string? _savedPath;
     StorageFile? _video, _shot;
     TimeSpan _duration;
@@ -70,8 +78,10 @@ public sealed partial class MainWindow : Window
         InitializeComponent();
         Title = "Snip Recorder";
         _hwnd = WinRT.Interop.WindowNative.GetWindowHandle(this);
-        SetWindowDisplayAffinity(_hwnd, 0x11); // hide this window from the recording
+        Cloak(1);
+        Root.Loaded += async (_, _) => { await Task.Delay(120); Cloak(0); };
         Settings.Load();
+        ApplyVisibility();
         Ui.SetTheme(Settings.Theme);
         Build();
         _timer.Tick += (_, _) => _clock.Text = TimeSpan.FromSeconds(++_seconds).ToString(@"mm\:ss");
@@ -85,7 +95,7 @@ public sealed partial class MainWindow : Window
         if (!Register()) Status.Text = $"{Settings.HotText} is taken by another app";
         Root.PreviewKeyDown += ListenForShortcut;
         _playhead.Tick += (_, _) => FollowPlayback();
-        Closed += (_, _) => { _frame.Hide(); _playhead.Stop(); _mixer.Stop(); };
+        Closed += (_, _) => { _frame.Hide(); _playhead.Stop(); _mixer.Stop(); _music?.Dispose(); };
         Resize(460, 680);
     }
 
@@ -195,6 +205,7 @@ public sealed partial class MainWindow : Window
         var countdown = Ui.Choice(new[] { "Off", "3s", "5s", "10s" }, Math.Max(0, Array.IndexOf(countdowns, Settings.Countdown)),
             i => Settings.Countdown = countdowns[i]);
         var cursor = Ui.Choice(new[] { "Show", "Hide" }, Settings.Cursor ? 0 : 1, i => Settings.Cursor = i == 0);
+        var appWindow = Ui.Choice(new[] { "Hide", "Show" }, Settings.ShowApp ? 1 : 0, i => { Settings.ShowApp = i == 1; ApplyVisibility(); });
         var screens = Monitors.All();
         Add(options, Ui.Section("Recording",
             Ui.Setting("Frame rate", fps),
@@ -202,6 +213,7 @@ public sealed partial class MainWindow : Window
             ultra, size,
             Ui.Setting("Countdown", countdown),
             Ui.Setting("Mouse pointer", cursor),
+            Ui.Setting("App window in video", appWindow),
             Ui.Text("Screens: " + string.Join(", ", screens.Select(m => $"{m.Bounds.Width}×{m.Bounds.Height}")), 12, true)));
         _mixer = new AudioMixer(() => AppWindow.IsVisible && presenter.State != OverlappedPresenterState.Minimized);
         _mixer.Changed += AudioChanged;
@@ -221,7 +233,9 @@ public sealed partial class MainWindow : Window
             Ui.Section("Save location", _folderLabel, Ui.Row(choose, _askBtn)));
 
         // Theme tab: one swatch per theme
-        var swatches = new VariableSizedWrapGrid { Orientation = Orientation.Horizontal, MaximumRowsOrColumns = 4, ItemWidth = 92, ItemHeight = 92 };
+        var swatches = new Grid { RowSpacing = 10, ColumnSpacing = 8 };
+        for (int k = 0; k < 4; k++) swatches.ColumnDefinitions.Add(new ColumnDefinition());
+        for (int k = 0; k < (Ui.Themes.Length + 3) / 4; k++) swatches.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         var swatchButtons = new List<Button>();
         void MarkTheme()
         {
@@ -251,7 +265,10 @@ public sealed partial class MainWindow : Window
             content.Children.Add(new TextBlock { Text = theme.Name, FontSize = 12, HorizontalAlignment = HorizontalAlignment.Center });
             b.Content = content;
             Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(b, theme.Name);
-            b.Width = b.Height = 84;
+            b.Height = 84;
+            b.HorizontalAlignment = HorizontalAlignment.Stretch;
+            Grid.SetColumn(b, n % 4);
+            Grid.SetRow(b, n / 4);
             b.Padding = new(4);
             b.BorderThickness = new(2);
             b.CornerRadius = new(28);
@@ -261,14 +278,24 @@ public sealed partial class MainWindow : Window
         MarkTheme();
         var themeTab = Ui.Section("Theme", swatches);
 
+        moreTab.Children.Add(themeTab);
+
+        var editorTab = new StackPanel { Spacing = 12, AllowDrop = true, Background = Ui.Surface };
+        Add(editorTab, Ui.Section("Editor",
+            Ui.Text("Drop a video here, with audio files if you like.", 14),
+            Ui.Text("Cut, split, fade, change speed and add music.", 12, true),
+            Ui.Pill("Open video", OpenVideo, true)));
+        editorTab.DragOver += DragFiles;
+        editorTab.Drop += DropFiles;
+
         // Tab bar
-        var pages = new FrameworkElement[] { captureTab, moreTab, themeTab };
+        var pages = new FrameworkElement[] { captureTab, moreTab, editorTab };
         void OpenTab(int tab)
         {
             EndListening();
             for (int k = 0; k < pages.Length; k++) pages[k].Visibility = k == tab ? Visibility.Visible : Visibility.Collapsed;
         }
-        Add(_home, Ui.Tabs(new[] { "Capture", "More", "Theme" }, OpenTab), captureTab, moreTab, themeTab);
+        Add(_home, Ui.Tabs(new[] { "Capture", "More", "Editor" }, OpenTab), captureTab, moreTab, editorTab);
         OpenTab(0);
 
         _sync = () =>
@@ -297,12 +324,26 @@ public sealed partial class MainWindow : Window
         // Result page: preview, then the video editor, then actions
         _playBtn = Ui.Pill("Play", TogglePlay, true);
         _timeline.Seek += Seek;
-        Add(_editor,
-            Ui.Row(_playBtn,
-                Ui.Pill("Set start", () => _timeline.SetStart(_timeline.Position)),
-                Ui.Pill("Set end", () => _timeline.SetEnd(_timeline.Position)),
-                Ui.Pill("Reset trim", _timeline.ResetTrim)),
-            _timeline);
+        _timeline.Changed += Preview;
+        _speeds = Ui.Choice(Speeds.Select(v => $"{v}×").ToArray(), 1, i => _timeline.Speed = Speeds[i]);
+        _volumeSlider = Volume("Recording volume", _volume, v => { _volume = v; Preview(); });
+        var zoom = new Slider { Minimum = 1, Maximum = 16, StepFrequency = 0.1, Value = 1, Width = 160, VerticalAlignment = VerticalAlignment.Center };
+        Ui.StyleSlider(zoom);
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(zoom, "Timeline zoom");
+        zoom.ValueChanged += (_, e) => _timeline.Zoom = e.NewValue;
+        _timeline.Spacing = 4;
+        Border Card(UIElement child) => new() { Background = Ui.Container, CornerRadius = new(24), Padding = new(12, 8, 12, 8), Child = child };
+        var tools = Ui.Row(_playBtn,
+            Ui.Pill("Split", _timeline.Split), Ui.Pill("Delete", _timeline.Delete),
+            Ui.Pill("Undo", _timeline.Undo), Ui.Pill("Reset", _timeline.Reset),
+            Ui.Pill("Add audio", ImportAudio), Ui.Text("Zoom"), zoom);
+        var levels = Ui.Row(Ui.Text("Speed"), _speeds, Ui.Text("Video volume"), _volumeSlider,
+            Ui.Text("Audio volume"), Volume("Added audio volume", _musicVolume, v => { _musicVolume = v; Preview(); }));
+        Add(_editor, Card(tools), Card(_timeline), Card(levels));
+        _result.AllowDrop = true;
+        _result.Background = Ui.Surface;
+        _result.DragOver += DragFiles;
+        _result.Drop += DropFiles;
         _saveBtn = Ui.Pill("Save", () => Save(false), true);
         _saveAsBtn = Ui.Pill("Save as", () => Save(true));
         _muteBtn = Ui.Pill("Mute audio", () => SetMute(!_mute));
@@ -315,7 +356,7 @@ public sealed partial class MainWindow : Window
         _result.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
         Grid.SetRow(_editor, 1);
         Grid.SetRow(actions, 2);
-        foreach (var e in new FrameworkElement[] { _picture, Player, _editor, actions }) _result.Children.Add(e);
+        foreach (var e in new FrameworkElement[] { _picture, Player, _shade, _editor, actions }) _result.Children.Add(e);
 
         var body = new StackPanel { Spacing = 12, Padding = new(20, 4, 24, 20) };
         Add(body, _home, _record);
@@ -444,7 +485,7 @@ public sealed partial class MainWindow : Window
         if (page == _home) { SyncHome(); PlaceMixer(_homeAudio); } else EndListening();
         if (page == _record) PlaceMixer(_recordAudio);
         if (page != _record) _frame.Hide();
-        if (page != _result) { Player.MediaPlayer?.Pause(); _playhead.Stop(); }
+        if (page != _result) { Player.MediaPlayer?.Pause(); _music?.Pause(); _playhead.Stop(); }
         else if (_video != null) _playhead.Start();
         _scroll.Visibility = page == _result ? Visibility.Collapsed : Visibility.Visible;
         _footer.Visibility = page == _home ? Visibility.Visible : Visibility.Collapsed;
@@ -463,6 +504,7 @@ public sealed partial class MainWindow : Window
         EndListening();
         _playhead.Stop();
         Player.Source = null;
+        ClearMusic();
         AppWindow.Hide();
         await Task.Delay(300);
         var snip = await RegionOverlay.SelectAsync();
@@ -501,7 +543,7 @@ public sealed partial class MainWindow : Window
         Status.Text += ", copied to clipboard";
         _picture.Source = new BitmapImage(new Uri(path));
         _picture.Visibility = Visibility.Visible;
-        Player.Visibility = _editor.Visibility = _muteBtn.Visibility = Visibility.Collapsed;
+        Player.Visibility = _editor.Visibility = _muteBtn.Visibility = _shade.Visibility = Visibility.Collapsed;
         Show(_result, 800, 620);
     }
 
@@ -549,7 +591,7 @@ public sealed partial class MainWindow : Window
             }
         });
         _mixer.LockDevices(true);
-        _rec.OnRecordingComplete += (_, a) => DispatcherQueue.TryEnqueue(() => ShowResult(a.FilePath));
+        _rec.OnRecordingComplete += (_, a) => DispatcherQueue.TryEnqueue(async () => await ShowResult(a.FilePath));
         _rec.OnRecordingFailed += (_, a) => DispatcherQueue.TryEnqueue(() => { Reset(); Show(_home, 460, 680); Status.Text = a.Error; });
         _rec.Record(Path.Combine(Path.GetTempPath(), $"snip_{DateTime.Now:yyyyMMdd_HHmmss}.mp4"));
 
@@ -597,17 +639,22 @@ public sealed partial class MainWindow : Window
         _pauseBtn.Content = "Pause";
     }
 
-    async void ShowResult(string path)
+    async Task ShowResult(string path)
     {
         Reset();
-        _video = await StorageFile.GetFileFromPathAsync(path);
-        _duration = (await MediaClip.CreateFromFileAsync(_video)).OriginalDuration;
+        var file = await StorageFile.GetFileFromPathAsync(path);
+        _duration = (await MediaClip.CreateFromFileAsync(file)).OriginalDuration;
+        _video = file;
         Player.Source = MediaSource.CreateFromStorageFile(_video);
         _picture.Visibility = Visibility.Collapsed;
-        Player.Visibility = _editor.Visibility = _muteBtn.Visibility = Visibility.Visible;
+        Player.Visibility = _editor.Visibility = _muteBtn.Visibility = _shade.Visibility = Visibility.Visible;
+        _picture.Source = null;
         SetMute(false);
-        Status.Text = "Drag the handles to trim, then save";
-        Show(_result, 900, 800);
+        ClearMusic();
+        _volumeSlider.Value = 100;
+        Ui.Select(_speeds, 1);
+        Status.Text = "Click a clip to select it. Drag edges to trim, corner dots to fade";
+        Show(_result, 960, 900);
         await _timeline.LoadAsync(_video, _duration);
     }
 
@@ -616,21 +663,27 @@ public sealed partial class MainWindow : Window
     void TogglePlay()
     {
         var player = Player.MediaPlayer;
-        if (player == null) return;
-        if (Playing) { player.Pause(); return; }
+        var pieces = _timeline.Pieces;
+        if (player == null || pieces.Count == 0) return;
+        if (Playing) { player.Pause(); _music?.Pause(); return; }
         var at = _timeline.Position;
-        if (at < _timeline.Start || at >= _timeline.End - 0.05) Seek(_timeline.Start);
+        if (at < pieces[0].A || at >= pieces[^1].B - 0.05) Seek(pieces[0].A);
         player.Play();
+        Preview();
     }
 
     void FollowPlayback()
     {
         bool playing = Playing;
         _playBtn.Content = playing ? "Pause" : "Play";
-        if (!playing) return;
+        if (!playing) { _music?.Pause(); return; }
         var at = Player.MediaPlayer.PlaybackSession.Position.TotalSeconds;
-        if (at >= _timeline.End) { Player.MediaPlayer.Pause(); at = _timeline.End; }
+        var pieces = _timeline.Pieces;
+        int i = pieces.FindIndex(p => at < p.B);
+        if (i < 0) { Player.MediaPlayer.Pause(); _music?.Pause(); at = pieces[^1].B; }
+        else if (at < pieces[i].A - 0.05) { Seek(pieces[i].A); return; } // skip a deleted part
         _timeline.Position = at;
+        Preview();
     }
 
     void Seek(double seconds)
@@ -638,7 +691,36 @@ public sealed partial class MainWindow : Window
         _timeline.Position = seconds;
         if (Player.MediaPlayer != null)
             Player.MediaPlayer.PlaybackSession.Position = TimeSpan.FromSeconds(seconds);
+        Preview();
     }
+
+    // Makes the player sound and look like the export: speed, volume, fades and added audio
+    void Preview()
+    {
+        var player = Player.MediaPlayer;
+        if (player == null || _video == null) return;
+        double at = _timeline.ToOutput(_timeline.Position);
+        double gain = Edit.Gain(at, _timeline.FadeIn, _timeline.FadeOut, _timeline.Length);
+        _shade.Opacity = 1 - gain;
+        player.PlaybackSession.PlaybackRate = _timeline.Speed;
+        player.Volume = Math.Min(1, _volume * gain); // the preview cannot go above 100%
+        var clip = _timeline.AudioAt(at);
+        if (!Playing || clip == null) { _music?.Pause(); return; }
+        if (_musicPath != clip.Path)
+        {
+            ClearMusic();
+            _musicPath = clip.Path;
+            _music = new MediaPlayer { Source = MediaSource.CreateFromUri(new Uri(clip.Path)) };
+        }
+        double song = at - clip.At + clip.From;
+        _music!.Volume = Math.Min(1, _musicVolume * Edit.Gain(at - clip.At, clip.FadeIn, clip.FadeOut, clip.Length));
+        if (Math.Abs(_music.PlaybackSession.Position.TotalSeconds - song) > 0.3)
+            _music.PlaybackSession.Position = TimeSpan.FromSeconds(song);
+        _music.Play();
+    }
+
+    // 0x11 leaves this window out of screen capture, 0 includes it
+    void ApplyVisibility() => SetWindowDisplayAffinity(_hwnd, Settings.ShowApp ? 0u : 0x11u);
 
     void SetMute(bool mute)
     {
@@ -676,15 +758,17 @@ public sealed partial class MainWindow : Window
         return await picker.PickSaveFileAsync();
     }
 
+    Edit CurrentEdit() => new(_timeline.Pieces, _timeline.Speed, _timeline.FadeIn, _timeline.FadeOut, _mute ? 0 : _volume,
+        _musicVolume, _timeline.AudioClips);
+
     async void Save(bool ask)
     {
         var source = _video ?? _shot;
         if (source == null) return;
         bool video = _video != null;
-        bool mute = video && _mute;
-        // Read the trim before any await, so a new snip cannot change it
-        var start = TimeSpan.FromSeconds(_timeline.Start);
-        var cutEnd = _duration - TimeSpan.FromSeconds(_timeline.End);
+        // Read the edit before any await, so a new snip cannot change it
+        var edit = video ? CurrentEdit() : null;
+        var duration = _duration.TotalSeconds;
 
         _saveBtn.IsEnabled = _saveAsBtn.IsEnabled = false;
         try
@@ -695,21 +779,11 @@ public sealed partial class MainWindow : Window
             if (target != null)
             {
                 Status.Text = "Saving…";
-                if (!video || (!mute && start.TotalSeconds < 0.1 && cutEnd.TotalSeconds < 0.1))
+                if (video && target.Path == source.Path) throw new Exception("choose a different file name than the original");
+                if (edit == null || edit.Untouched(duration) && source.FileType.Equals(".mp4", StringComparison.OrdinalIgnoreCase))
                     await source.CopyAndReplaceAsync(target);
                 else
-                {
-                    var clip = await MediaClip.CreateFromFileAsync(source);
-                    clip.TrimTimeFromStart = start;
-                    clip.TrimTimeFromEnd = cutEnd > TimeSpan.Zero ? cutEnd : TimeSpan.Zero;
-                    if (mute) clip.Volume = 0;
-                    var composition = new MediaComposition();
-                    composition.Clips.Add(clip);
-                    var profile = await MediaEncodingProfile.CreateFromFileAsync(source); // keeps 60 fps
-                    if (mute) profile.Audio = null; // no audio track at all
-                    var result = await composition.RenderToFileAsync(target, MediaTrimmingPreference.Precise, profile);
-                    if (result != TranscodeFailureReason.None) throw new Exception(result.ToString());
-                }
+                    await Exporter.RenderAsync(source, target, edit);
                 Status.Text = "Saved to " + target.Path;
                 _savedPath = target.Path;
                 _folderBtn.Visibility = Visibility.Visible;
@@ -717,5 +791,80 @@ public sealed partial class MainWindow : Window
         }
         catch (Exception ex) { Status.Text = "Save failed: " + ex.Message; }
         _saveBtn.IsEnabled = _saveAsBtn.IsEnabled = true;
+    }
+
+    // ----- Imported audio -----
+
+    static readonly string[] AudioTypes = { ".mp3", ".wav", ".m4a", ".aac", ".wma", ".flac" };
+
+    static readonly string[] VideoTypes = { ".mp4", ".mov", ".m4v", ".wmv", ".avi", ".mkv" };
+
+    async Task<StorageFile?> Pick(string[] types)
+    {
+        var picker = new FileOpenPicker();
+        foreach (var type in types) picker.FileTypeFilter.Add(type);
+        WinRT.Interop.InitializeWithWindow.Initialize(picker, _hwnd);
+        return await picker.PickSingleFileAsync();
+    }
+
+    async void ImportAudio() { if (await Pick(AudioTypes) is { } file) AddAudio(file); }
+
+    async void OpenVideo() { if (await Pick(VideoTypes) is { } file) await OpenFiles(new[] { file }); }
+
+    void DragFiles(object sender, DragEventArgs e)
+    {
+        if (e.DataView.Contains(StandardDataFormats.StorageItems)) e.AcceptedOperation = DataPackageOperation.Copy;
+    }
+
+    async void DropFiles(object sender, DragEventArgs e)
+    {
+        if (!e.DataView.Contains(StandardDataFormats.StorageItems)) return;
+        e.Handled = true;
+        await OpenFiles((await e.DataView.GetStorageItemsAsync()).OfType<StorageFile>().ToArray());
+    }
+
+    // A video opens in the editor (replacing the current one), audio files go on the audio track
+    async Task OpenFiles(StorageFile[] files)
+    {
+        var video = files.FirstOrDefault(f => VideoTypes.Contains(f.FileType.ToLowerInvariant()));
+        if (video != null)
+        {
+            try
+            {
+                _savedPath = null;
+                _folderBtn.Visibility = Visibility.Collapsed;
+                await ShowResult(video.Path);
+            }
+            catch (Exception ex) { Status.Text = "Could not open the video: " + ex.Message; return; }
+        }
+        if (_video == null) { Status.Text = "Add a video first"; return; }
+        foreach (var file in files.Where(f => AudioTypes.Contains(f.FileType.ToLowerInvariant()))) AddAudio(file);
+    }
+
+    void AddAudio(StorageFile file)
+    {
+        try
+        {
+            using var reader = new NAudio.Wave.MediaFoundationReader(file.Path);
+            _timeline.AddAudio(file.Path, reader.TotalTime.TotalSeconds);
+            Status.Text = "Added " + file.Name;
+        }
+        catch { Status.Text = "Could not read " + file.Name; }
+    }
+
+    void ClearMusic()
+    {
+        _music?.Dispose();
+        _music = null;
+        _musicPath = null;
+    }
+
+    static Slider Volume(string name, double value, Action<double> changed)
+    {
+        var slider = new Slider { Minimum = 0, Maximum = 200, Value = value * 100, Width = 130, VerticalAlignment = VerticalAlignment.Center };
+        Ui.StyleSlider(slider);
+        Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(slider, name);
+        slider.ValueChanged += (_, e) => changed(e.NewValue / 100);
+        return slider;
     }
 }

@@ -15,23 +15,52 @@ desktop.ini
 Snip Recorder-linux/build/
 CMakeFiles/
 CMakeCache.txt
+CMakeUserPresets.json
 cmake_install.cmake
+compile_commands.json
 Makefile
+.cache/
 *.o
 *.d
+*.so
 
-# Windows (.NET / Visual Studio / Installer)
+# Windows (.NET / Visual Studio)
 bin/
 obj/
-setup-bin/
 *.user
 *.suo
 *.nupkg
+*.pdb
+*.binlog
+TestResults/
+
+# Installer: downloaded runtime and build output
+installer/redist/
+setup-bin/
+*.exe
+*.msi
+*.msix
+*.part
+
+# Archives
+*.zip
+*.7z
+*.rar
+*.tar.gz
+
+# Test recordings
+*.mp4
 
 # Logs & temp files
 *.log
 *.tmp
 *.bak
+*.orig
+
+# Secrets
+.env
+*.pfx
+*.snk
 
 # Release script output
 Release-Files/

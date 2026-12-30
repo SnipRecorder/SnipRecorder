@@ -7,7 +7,7 @@ namespace SnipRecorder;
 
 static class Settings
 {
-    public static bool Video = true, Mic, Sound = true, Cursor = true;
+    public static bool Video = true, Mic, Sound = true, Cursor = true, ShowApp; // ShowApp: keep this window visible in recordings
     public static int Fps = 60, Theme, Quality = 1; // 0 Standard, 1 High, 2 Ultra
     public const int UltraMin = 28, UltraMax = 100; // Mbps
     public static int UltraMbps = UltraMin, Countdown = 3;
@@ -27,7 +27,7 @@ static class Settings
     }
     static readonly string File_ = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SnipRecorder.txt");
 
-    public static void Save() => File.WriteAllText(File_, $"{Video},{Quality}:{UltraMbps},{Mic},{Sound},{Fps}:{Countdown}:{Cursor}:{MicVolume}:{SystemVolume}:{MicId}:{SpeakerId},{Theme},{HotMods},{HotKey},{Folder}");
+    public static void Save() => File.WriteAllText(File_, $"{Video},{Quality}:{UltraMbps},{Mic},{Sound},{Fps}:{Countdown}:{Cursor}:{MicVolume}:{SystemVolume}:{MicId}:{SpeakerId}:{ShowApp},{Theme},{HotMods},{HotKey},{Folder}");
     public static void Load()
     {
         try
@@ -40,6 +40,7 @@ static class Settings
             Fps = int.Parse(f[0]); Theme = int.Parse(v[5]);
             if (f.Length > 2) { Countdown = int.Parse(f[1]); Cursor = bool.Parse(f[2]); }
             if (f.Length > 6) { MicVolume = int.Parse(f[3]); SystemVolume = int.Parse(f[4]); MicId = f[5]; SpeakerId = f[6]; }
+            if (f.Length > 7) ShowApp = bool.Parse(f[7]);
             if (v.Length < 9) return; // settings from the previous version
             HotMods = uint.Parse(v[6]); HotKey = uint.Parse(v[7]); Folder = v[8];
         }

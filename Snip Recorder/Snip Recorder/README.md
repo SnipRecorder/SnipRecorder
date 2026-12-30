@@ -26,7 +26,10 @@
 - **Screenshot snipping** that copies to the clipboard and saves as PNG
 - **Visible selection border**, both while selecting and while recording
 - **Quality presets:** Standard (6 Mbps), High (14 Mbps) and Ultra (28 to 100 Mbps, adjustable)
-- **Video trimmer** with thumbnail timeline, drag handles and playhead
+- **Video editor:** trim, split and delete clips, undo, change speed (0.5× to 4×) and volume
+- **Fades:** drag the dots in the top corners of a clip to fade picture and sound in or out
+- **Add audio:** import or drop a music or voice file, with full waveform, split, move, trim, volume and fades; zoomable timeline with time ruler
+- **Show or hide** the app window in recordings
 - **System audio and microphone** recording with device selection, volume sliders and live level meters
 - **Custom global keyboard shortcut** (default `Ctrl+Alt+S`)
 - **Default save folder**, or choose a location each time
@@ -68,7 +71,7 @@ The setup uses `logo.png` (or `logo.ico`) as its icon and installs the Visual C+
 1. Click **New snip** or press `Ctrl+Alt+S`.
 2. Pick **Screenshot** or **Video**, then drag over the area you want.
 3. For video, click **Start**. Click **Stop** or press the shortcut to finish.
-4. Drag the timeline handles to trim the clip.
+4. Drag the timeline handles to trim. **Split** cuts at the playhead and **Delete** removes the selected clip. Drag the corner dots to fade, and use **Add audio** or drop a file to add sound.
 5. Click **Save**, or **Save as** to pick another location.
 
 Minimize the window to keep the shortcut active.
@@ -87,7 +90,7 @@ Minimize the window to keep the shortcut active.
 Yes. Drag to select any region, or click **Full screen**.
 
 **Does the recording border appear in the video?**
-No. The border and the app window are excluded from capture.
+The border never does. The app window is left out unless you set **App window in video** to **Show**.
 
 **How do I change the screenshot shortcut?**
 Open the **More** tab, then under **Shortcut** click **Change** and press a new key combination. Letters and numbers need Ctrl, Alt or Win.
@@ -104,7 +107,8 @@ Yes. Select on any screen, or click **All screens**. A dragged selection stays w
 | `RecordingFrame.cs` | Border shown while recording |
 | `Monitors.cs` | Multi-monitor handling |
 | `AudioMixer.cs` | System and microphone audio |
-| `Timeline.cs` | Trim timeline |
+| `Timeline.cs` | Editing timeline |
+| `Exporter.cs` | Renders cuts, speed, fades and audio |
 | `Ui.cs` | Shared UI helpers and settings |
 | `installer/` | Inno Setup script and icon generator |
 
